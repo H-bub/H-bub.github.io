@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💘</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    .cute {
+      font-size: 80px;
+      margin: 10px 0;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+      left: 20px;
+      z-index: 2;
+    }
+
+    #no {
+      background: #ccc;
+      color: #333;
+      right: 20px;
+      z-index: 1;
+    }
+
+    .love {
+      font-size: 30px;
+      color: #ff4d6d;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine ? 💘</h1>
+    <div class="cute">🐻‍❄️❤️</div>
+
+    <div class="buttons">
+      <button id="yes">Yes ❤️</button>
+      <button id="no">No 💔</button>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    let yesButton = document.getElementById("yes");
+    let noButton = document.getElementById("no");
+    let message = document.getElementById("message");
+
+    let scale = 1;
+
+    noButton.addEventListener("click", () => {
+      scale += 0.3;
+      yesButton.style.transform = `scale(${scale})`;
+    });
+
+    yesButton.addEventListener("click", () => {
+      message.innerHTML = "<div class='love'>Yaaay 💖 I knew it 🥰</div>";
+      noButton.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
